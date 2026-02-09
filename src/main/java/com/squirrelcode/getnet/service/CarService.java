@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 public class CarService {
 
@@ -26,7 +28,7 @@ public class CarService {
     }
 
     @Transactional(readOnly = true)
-    public CarResponseDTO findById(Long id) {
+    public CarResponseDTO findById(UUID id) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Car not found with id: " + id));
         return CarResponseDTO.fromEntity(car);
@@ -50,7 +52,7 @@ public class CarService {
     }
 
     @Transactional
-    public CarResponseDTO update(Long id, CarRequestDTO request) {
+    public CarResponseDTO update(UUID id, CarRequestDTO request) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Car not found with id: " + id));
         if (!car.getLicensePlate().equals(request.licensePlate())
@@ -68,7 +70,7 @@ public class CarService {
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Car not found with id: " + id));
         carRepository.delete(car);

@@ -3,9 +3,10 @@ package com.squirrelcode.getnet.dto;
 import com.squirrelcode.getnet.model.Car;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record CarResponseDTO(
-        Long id,
+        UUID id,
         String brand,
         String model,
         Integer year,

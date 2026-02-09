@@ -22,6 +22,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/cars")
 @Tag(name = "Cars", description = "Car management API")
@@ -49,7 +51,7 @@ public class CarController {
             @ApiResponse(responseCode = "200", description = "Car found"),
             @ApiResponse(responseCode = "404", description = "Car not found")
     })
-    public ResponseEntity<CarResponseDTO> findById(@PathVariable Long id) {
+    public ResponseEntity<CarResponseDTO> findById(@PathVariable UUID id) {
         return ResponseEntity.ok(carService.findById(id));
     }
 
@@ -73,7 +75,7 @@ public class CarController {
             @ApiResponse(responseCode = "400", description = "Invalid input"),
             @ApiResponse(responseCode = "409", description = "License plate already exists")
     })
-    public ResponseEntity<CarResponseDTO> update(@PathVariable Long id, @Valid @RequestBody CarRequestDTO request) {
+    public ResponseEntity<CarResponseDTO> update(@PathVariable UUID id, @Valid @RequestBody CarRequestDTO request) {
         return ResponseEntity.ok(carService.update(id, request));
     }
 
@@ -83,7 +85,7 @@ public class CarController {
             @ApiResponse(responseCode = "204", description = "Car deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Car not found")
     })
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         carService.delete(id);
         return ResponseEntity.noContent().build();
     }
