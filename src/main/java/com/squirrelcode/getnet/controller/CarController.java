@@ -57,7 +57,8 @@ public class CarController {
     @Operation(summary = "Create a new car", description = "Creates a new car and returns it")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Car created successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid input")
+            @ApiResponse(responseCode = "400", description = "Invalid input"),
+            @ApiResponse(responseCode = "409", description = "License plate already exists")
     })
     public ResponseEntity<CarResponseDTO> create(@Valid @RequestBody CarRequestDTO request) {
         CarResponseDTO created = carService.create(request);
@@ -69,7 +70,8 @@ public class CarController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Car updated successfully"),
             @ApiResponse(responseCode = "404", description = "Car not found"),
-            @ApiResponse(responseCode = "400", description = "Invalid input")
+            @ApiResponse(responseCode = "400", description = "Invalid input"),
+            @ApiResponse(responseCode = "409", description = "License plate already exists")
     })
     public ResponseEntity<CarResponseDTO> update(@PathVariable Long id, @Valid @RequestBody CarRequestDTO request) {
         return ResponseEntity.ok(carService.update(id, request));

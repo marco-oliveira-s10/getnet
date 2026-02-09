@@ -2,6 +2,7 @@ package com.squirrelcode.getnet.service;
 
 import com.squirrelcode.getnet.dto.CarRequestDTO;
 import com.squirrelcode.getnet.dto.CarResponseDTO;
+import com.squirrelcode.getnet.exception.DuplicateResourceException;
 import com.squirrelcode.getnet.exception.ResourceNotFoundException;
 import com.squirrelcode.getnet.model.Car;
 import com.squirrelcode.getnet.repository.CarRepository;
@@ -33,6 +34,9 @@ public class CarService {
 
     @Transactional
     public CarResponseDTO create(CarRequestDTO request) {
+        if (carRepository.existsByLicensePlate(request.licensePlate())) {
+            throw new DuplicateResourceException("License plate already exists: " + request.licensePlate());
+        }
         Car car = new Car(
                 request.brand(),
                 request.model(),
@@ -49,6 +53,10 @@ public class CarService {
     public CarResponseDTO update(Long id, CarRequestDTO request) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Car not found with id: " + id));
+        if (!car.getLicensePlate().equals(request.licensePlate())
+                && carRepository.existsByLicensePlate(request.licensePlate())) {
+            throw new DuplicateResourceException("License plate already exists: " + request.licensePlate());
+        }
         car.setBrand(request.brand());
         car.setModel(request.model());
         car.setYear(request.year());
